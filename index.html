@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>合规检查助手 · 企业智能体演示</title>
+<link rel="stylesheet" href="styles.css">
+<style>:root{--accent:#0891b2;--accent-dark:#0891b2;--accent-soft:#0891b218}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon">✅</div>
+    <div><h1>合规检查助手<span class="beta">演示 Demo</span></h1>
+      <p>检查清单跑一遍，缺口和证据一起交</p></div>
+  </div>
+  <div class="badges"><span class="badge">合规</span>
+    <span class="badge alt">重复提效</span>
+    <span class="badge">前端交互演示 · 数据为模拟样例</span></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-view="dashboard">📊 工作台</button>
+  <button class="tab" data-view="chat">💬 智能对话</button>
+  <button class="tab" data-view="workflow">🔄 任务流</button>
+  <button class="tab" data-view="knowledge">📚 知识库</button>
+  <button class="tab" data-view="audit">📜 审计日志</button>
+</nav>
+
+<main>
+<section class="view active" id="view-dashboard">
+  <h2 class="sec-title">核心指标</h2>
+  <div class="kpis">
+      <div class="kpi"><div class="kpi-label">在检流程</div>
+        <div class="kpi-value">48 项</div><div class="kpi-change">全覆盖</div></div>
+      <div class="kpi"><div class="kpi-label">检查项</div>
+        <div class="kpi-value">1,286 条</div><div class="kpi-change">自动执行</div></div>
+      <div class="kpi"><div class="kpi-label">缺口发现</div>
+        <div class="kpi-value">86 项</div><div class="kpi-change">重大 12 项</div></div>
+      <div class="kpi"><div class="kpi-label">整改完成率</div>
+        <div class="kpi-value">78.4%</div><div class="kpi-change">+16%</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card"><h3>业务数据概览 <span class="pill">实时模拟</span></h3>
+      <table><thead><tr><th>检查域</th><th>检查项</th><th>缺口</th><th>状态</th></tr></thead><tbody>
+        <tr><td>数据安全</td><td>286</td><td>12</td><td>整改中</td></tr>
+        <tr><td>访问控制</td><td>248</td><td>8</td><td>整改中</td></tr>
+        <tr><td>供应商管理</td><td>186</td><td>5</td><td>待整改</td></tr>
+        <tr><td>人员培训</td><td>142</td><td>3</td><td>已安排</td></tr>
+        <tr><td>物理安全</td><td>124</td><td>0</td><td>通过</td></tr>
+      </tbody></table></div>
+    <div>
+      <div class="card"><h3>Agent 能力</h3><div class="cap-list">
+        <span class="cap">清单执行</span>
+        <span class="cap">证据核验</span>
+        <span class="cap">整改跟踪</span>
+      </div><h3>快捷操作</h3><div class="quick">
+        <button data-quick="立即生成今日分析报告">立即生成今日分析报告 →</button>
+        <button data-quick="查看全部异常与待办">查看全部异常与待办 →</button>
+        <button data-quick="导出可溯源结果清单">导出可溯源结果清单 →</button>
+        <button data-quick="切换为自动执行模式">切换为自动执行模式 →</button>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-chat">
+  <h2 class="sec-title">智能对话 · 点击问题查看带引用的回答</h2>
+  <div class="chat-layout">
+    <div class="qa-list"><h3>试试这些问题</h3><div id="qlist"></div></div>
+    <div class="chat-box">
+      <div class="chat-head"><span class="status-dot"></span>
+        合规检查助手 <span class="pill">在线 · 引用可溯源</span></div>
+      <div class="chat-body" id="chatbody">
+        <div class="empty">👈 点击左侧问题，查看 Agent 如何结合知识库作答</div>
+      </div>
+      <div class="chat-foot"><span>演示环境：回答来自预置业务样例，非真实模型调用</span>
+        <span id="chatcount">0 轮对话</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-workflow">
+  <h2 class="sec-title">任务执行流 · 点击环节展开详情</h2>
+  <div class="card"><div class="flow" id="flow"></div></div>
+</section>
+
+<section class="view" id="view-knowledge">
+  <h2 class="sec-title">企业知识空间 · 按部门与岗位隔离</h2>
+  <div class="card">
+    <input class="search" id="docsearch" placeholder="搜索文档名称，例如：手册 / 规范 / 2026">
+    <div class="doc-grid" id="docgrid">
+        <div class="doc" data-name="数据合规检查清单 v4.xlsx"><div class="doc-icon">📄</div>
+          <div class="doc-name">数据合规检查清单 v4.xlsx</div>
+          <div class="doc-meta"><span>1,286 片段</span><span>2026-11-10</span></div></div>
+        <div class="doc" data-name="ISO 27001 控制项对照表.pdf"><div class="doc-icon">📄</div>
+          <div class="doc-name">ISO 27001 控制项对照表.pdf</div>
+          <div class="doc-meta"><span>93 片段</span><span>2026-09-18</span></div></div>
+        <div class="doc" data-name="整改案例库.docx"><div class="doc-icon">📄</div>
+          <div class="doc-name">整改案例库.docx</div>
+          <div class="doc-meta"><span>286 片段</span><span>2026-12-01</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-audit">
+  <h2 class="sec-title">操作审计 · 全链路可追溯</h2>
+  <div class="card"><ul class="audit" id="auditlist"></ul></div>
+</section>
+</main>
+
+<footer>合规检查助手 · 企业智能体前端交互演示 · 纯静态实现，无后端依赖</footer>
+<div class="toast" id="toast"></div>
+<script>
+const PROJECT = {
+  "name": "合规检查助手",
+  "chats": [
+    [
+      "这次合规检查有什么缺口？",
+      "共发现 12 项缺口：① 数据分类分级台账未更新（重大）；② 3 名新员工未完成数据合规培训；③ 供应商数据处理协议缺失 2 份；④ 权限复核超期 8 个账号。建议按「重大 → 一般」顺序整改，30 天内闭环。",
+      "《数据合规检查清单 v4》· 检查记录 2026-12"
+    ],
+    [
+      "生成整改计划",
+      "已生成：12 项缺口 → 责任部门 / 责任人 / 截止日期 / 验收标准 / 所需证据。重大项 3 个（15 天内），一般项 9 个（30 天内）。建议每周跟踪一次进度，逾期自动升级至分管领导。",
+      "整改计划模板 · 责任矩阵"
+    ],
+    [
+      "符合 ISO 27001 吗？",
+      "对照 ISO 27001:2022 附录 A 93 项控制：已满足 78 项、部分满足 11 项、不满足 4 项。不满足项：A.5.15 访问控制（权限复核超期）、A.5.23 云服务使用（未评估）、A.8.12 数据防泄漏（无监控）、A.8.16 监视活动（日志留存不足 90 天）。",
+      "ISO 27001 控制项对照表"
+    ]
+  ],
+  "steps": [
+    [
+      "范围界定",
+      "完成",
+      "48 项业务流程"
+    ],
+    [
+      "清单执行",
+      "完成",
+      "1,286 条检查项"
+    ],
+    [
+      "证据核验",
+      "完成",
+      "缺口 86 项"
+    ],
+    [
+      "分级定责",
+      "完成",
+      "重大 12 项"
+    ],
+    [
+      "整改跟踪",
+      "待确认",
+      "计划待负责人确认"
+    ]
+  ],
+  "features": [
+    "清单执行",
+    "证据核验",
+    "整改跟踪"
+  ],
+  "domain": "合规"
+};
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* 视图切换 */
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.remove('active'));
+  $$('.view').forEach(x => x.classList.remove('active'));
+  t.classList.add('active');
+  $('#view-' + t.dataset.view).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}));
+
+/* 问题列表与对话 */
+let rounds = 0;
+PROJECT.chats.forEach((c, i) => {
+  const b = document.createElement('button');
+  b.className = 'qbtn'; b.textContent = c[0]; b.dataset.i = i;
+  b.onclick = () => ask(i, b);
+  $('#qlist').appendChild(b);
+});
+
+function ask(i, btn) {
+  $$('.qbtn').forEach(x => x.classList.remove('active'));
+  btn.classList.add('active');
+  const box = $('#chatbody');
+  if (box.querySelector('.empty')) box.innerHTML = '';
+  const [q, a, src] = PROJECT.chats[i];
+  box.insertAdjacentHTML('beforeend',
+    `<div class="msg user"><div class="avatar">我</div><div class="bubble">${q}</div></div>`);
+  const wrap = document.createElement('div');
+  wrap.className = 'msg';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="bubble"><span class="ans"></span>
+    <span class="source">📎 引用来源：${src}</span></div>`;
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  const target = wrap.querySelector('.ans');
+  let n = 0;
+  const timer = setInterval(() => {
+    n += 3; target.textContent = a.slice(0, n);
+    box.scrollTop = box.scrollHeight;
+    if (n >= a.length) clearInterval(timer);
+  }, 12);
+  rounds++;
+  $('#chatcount').textContent = rounds + ' 轮对话';
+}
+
+/* 任务流 */
+PROJECT.steps.forEach((s, i) => {
+  const cls = s[1] === '完成' ? 'done' : (s[1].includes('待') ? 'pending' : '');
+  const el = document.createElement('div');
+  el.className = 'step ' + cls;
+  el.innerHTML = `<div class="step-dot">${cls === 'done' ? '✓' : (i+1)}</div>
+    <div class="step-body"><div class="step-name"><span>${s[0]}</span>
+      <span class="pill ${cls === 'done' ? 'ok' : (cls === 'pending' ? 'warn' : '')}">${s[1]}</span></div>
+      <div class="step-detail">${s[2]}</div></div>`;
+  el.onclick = () => el.classList.toggle('open');
+  $('#flow').appendChild(el);
+});
+
+/* 知识库搜索 */
+$('#docsearch').oninput = e => {
+  const k = e.target.value.trim().toLowerCase();
+  $$('.doc').forEach(d => d.style.display =
+    d.dataset.name.toLowerCase().includes(k) ? '' : 'none');
+};
+
+/* 快捷操作 / Toast */
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.classList.remove('show'), 2600);
+}
+$$('.quick button').forEach(b => b.onclick = () => toast('✅ ' + b.dataset.quick + '：演示环境已模拟执行'));
+
+/* 审计日志 */
+const auditEvents = [
+  ['14:02:18', '任务触发', PROJECT.name + ' 收到处理请求'],
+  ['14:02:19', '权限校验', '已验证部门与岗位可见范围'],
+  ['14:02:21', '知识检索', '命中企业知识空间 ' + PROJECT.docs.length + ' 份文档'],
+  ['14:02:24', '规则执行', '业务规则与约束校验完成'],
+  ['14:02:26', '人工门禁', '高风险动作进入待确认队列'],
+  ['14:02:27', '结果留痕', '输入输出写入审计日志（模拟）'],
+];
+auditEvents.forEach(e => {
+  $('#auditlist').insertAdjacentHTML('beforeend',
+    `<li><time>${e[0]}</time><span class="tag">${e[1]}</span><span>${e[2]}</span></li>`);
+});
+</script>
+</body>
+</html>
